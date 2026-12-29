@@ -104,6 +104,26 @@ qiime composition ancombc \
   --p-reference-levels 'transect_name::Baquedano' \
   --o-differentials ancombc-genus-results.qza
 
+# 6. Krona Interactive Pie Chart
+qiime tools export --input-path asv-table-ms2.qza --output-path krona_temp
+qiime tools export --input-path taxonomy.qza --output-path krona_temp
+biom convert -i krona_temp/feature-table.biom -o krona_temp/table.tsv --to-tsv
+
+cat << 'EOF' > make_krona.py
+import pandas as pd
+t = pd.read_csv("krona_temp/table.tsv", sep="\t", skiprows=1, index_col=0)
+tax = pd.read_csv("krona_temp/taxonomy.tsv", sep="\t", index_col=0)
+df = pd.DataFrame({"count": t.sum(axis=1), "tax": tax["Taxon"]}).dropna()
+with open("krona_temp/krona_input.txt", "w") as f:
+    for _, row in df.iterrows():
+        taxa = "\t".join([x.strip() for x in row["tax"].split(";")])
+        f.write(f"{int(row['count'])}\t{taxa}\n")
+EOF
+
+python3 make_krona.py
+ktImportText krona_temp/krona_input.txt -o krona_pie_chart.html
+rm -rf krona_temp make_krona.py
+
 qiime composition da-barplot \
   --i-data ancombc-genus-results.qza \
   --o-visualization ancombc-genus-barplot.qzv
