@@ -61,7 +61,15 @@ To improve taxonomic interpretability, the ASV table was collapsed to the **Genu
 
 ---
 
+### Hierarchical Community Composition & Phylogenetic Tree
+To visualize multi-level taxonomic proportions and evolutionary relationships across all 865 ASVs, an interactive **Krona** chart and a rooted phylogenetic tree (visualized in **iTOL**) were generated:
+
+| Interactive Krona Chart | Rooted Phylogenetic Tree (iTOL) |
+| :---: | :---: |
+| ![Krona Pie Chart](images/15_krona_pie_chart.jpg) | ![Phylogenetic Tree](images/14_phylogenetic_tree.jpg) |
+
 ## 🛠️ Environment & Dependencies
 * **OS / Platform:** Windows Subsystem for Linux 2 (WSL2 — Ubuntu 22.04 LTS)
 * **Bioinformatics Suite:** QIIME 2 (`qiime2-amplicon-2024.10`), DADA2, MAFFT, FastTree, ANCOM-BC
 * **Reference Database:** SILVA 138 (99% full-length 16S rRNA classifier)
+
